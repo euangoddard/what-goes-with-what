@@ -261,6 +261,10 @@ writeFileSync(
 render(icon(PAPER, 10), join(OUT, "apple-touch-icon.png"), 180);
 render(icon(PAPER, 10), join(OUT, "icon-192.png"), 192);
 render(icon(PAPER, 10), join(OUT, "icon-512.png"), 512);
+// Android crops a maskable icon to its own shape, keeping only the middle circle of 80%
+// of the width for sure: the desk fills the bleed, and the plate sits well inside that circle.
+render(icon(DESK, 18), join(OUT, "icon-maskable-192.png"), 192);
+render(icon(DESK, 18), join(OUT, "icon-maskable-512.png"), 512);
 render(share(), join(OUT, "og.png"), 1200, 630);
 writeFileSync(join(tmp, "og.svg"), share());
 console.log(

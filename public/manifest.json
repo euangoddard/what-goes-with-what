@@ -1,5 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "id": "/",
   "name": "What goes with what",
   "short_name": "What goes",
   "description": "Find flavours that pair with what's in the cupboard.",
@@ -10,6 +11,48 @@
   "icons": [
     { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
-    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    {
+      "src": "/icon-maskable-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/phone-cupboard.png",
+      "type": "image/png",
+      "sizes": "780x1688",
+      "form_factor": "narrow",
+      "label": "Lamb and mint in the cupboard, and the flavours that go with them"
+    },
+    {
+      "src": "/screenshots/phone-plate.png",
+      "type": "image/png",
+      "sizes": "780x1688",
+      "form_factor": "narrow",
+      "label": "The plate: every flavour round its rim, with strings to what goes with lamb and mint"
+    },
+    {
+      "src": "/screenshots/phone-pantry.png",
+      "type": "image/png",
+      "sizes": "780x1688",
+      "form_factor": "narrow",
+      "label": "The pantry: every flavour, drawn"
+    },
+    {
+      "src": "/screenshots/desktop-cupboard.png",
+      "type": "image/png",
+      "sizes": "1280x800",
+      "form_factor": "wide",
+      "label": "The plate, showing what goes with lamb and mint"
+    }
   ]
 }

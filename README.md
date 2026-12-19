@@ -116,3 +116,20 @@ uses the page's Fontsource fonts from `node_modules`.
 ```sh
 node scripts/make_icons.ts
 ```
+
+The `icon-maskable-*.png` icons are for Android, which crops them to its own shape: the plate sits inside the
+middle circle that it always keeps, on the desk colour.
+
+## Retake the screenshots
+
+`public/manifest.json` lists screenshots of the app (`public/screenshots/`), which Chrome shows in its install
+dialog. `scripts/make_screenshots.ts` takes them with headless Chrome from a running copy of the app. Retake
+them after a change to how the page looks. It needs Google Chrome (or set `CHROME` to a Chromium binary) and
+Node 22.18 or later.
+
+```sh
+npm run build && npm run serve   # in another terminal
+node scripts/make_screenshots.ts  # or pass another address, such as http://localhost:5173
+```
+
+If you change their sizes or add one, update `screenshots` in the manifest to match.
