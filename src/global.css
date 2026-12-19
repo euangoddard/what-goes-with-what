@@ -435,7 +435,8 @@ footer {
   margin: 0;
   padding: 10px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  /* Wide enough for most names, such as Horseradish, to fit on one line. */
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 4px;
 }
 .pantry a {
@@ -449,6 +450,12 @@ footer {
   font: 400 15px/1.1 var(--hand);
   font-size-adjust: 0.5;
   border-radius: 6px;
+}
+/* A name too long for its cell breaks, rather than running into the next one. */
+.pantry a span {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .pantry a:hover,
 .pantry a:focus-visible {
