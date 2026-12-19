@@ -1,4 +1,4 @@
-import { component$, useComputed$, useSignal } from "@qwik.dev/core";
+import { component$, useComputed$, useSignal, useTask$ } from "@qwik.dev/core";
 import {
   Link,
   routeLoader$,
@@ -46,6 +46,14 @@ export const useCupboard = routeLoader$(({ url }) => {
 export default component$(() => {
   const cupboard = useCupboard();
   const touched = useSignal<string | null>(null);
+
+  // A flavour added or taken out can leave the list (or the page) before its
+  // pointerleave or blur fires, so neither clears `touched`, and the board stays
+  // dimmed. That happens on every tap on a phone. Start afresh whenever the cupboard changes.
+  useTask$(({ track }) => {
+    track(() => cupboard.value);
+    touched.value = null;
+  });
 
   const have = cupboard.value.have;
   const all = cupboard.value.suggestions.filter(
